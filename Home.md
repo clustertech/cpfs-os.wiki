@@ -14,6 +14,9 @@ document to learn what it is, how to install it to your system, how to
 build the code yourselves, and how to modify it.
 You can also see some performance figures
 [here](How-fast-is-CPFS%3F).
+Being a simple filesystem we have a lot of
+[limitations and weaknesses](Limitations-and-Weaknesses),
+it is always a good idea to learn them before trusting a filesystem.
 
 ## Features ##
 
@@ -108,65 +111,6 @@ modify a Dockerfile and run `docker build` for it.  The CPFS code only
 have dependencies on a few libraries (FUSE, Boost, Botan, Pantheios),
 and the Docker file handles their installation and packaging.  Upon
 completion your package is ready for your distribution of choice.
-
-## Weaknesses ##
-
-Being a simple filesystem, we have lots of weaknesses.
-
-  * *Inflexible server architecture*.  There can only be two metadata
-    servers.  The filesystem can grow only by DS groups, normally 5
-    data servers at a time.  It can only grow, not shrink; it cannot
-    rebalance.  On the other hand, it is different to be able to
-    rebalance in code and to be able to rebalance in practice: large
-    filesystems typically make it impractical to rebalance anyway,
-    even if filesystem code supports it.
-  * *Inflexible redundancy provision*.  We always use a scheme similar
-    to RAID-5 for data redundancy, and simple replication for metadata
-    redundancy.  We believe that this is reasonable choice for a wide
-    range of applications.  But if you need a more robust system than
-    this, you have to look elsewhere.
-  * *Protect against node failures, not link failures*.  The system
-    assumes that a failure means a node cannot communicate with all
-    other nodes.  If a node can communicate with some nodes but not
-    all, the system will likely misbehave.  This has implications when
-    deciding on the architecture of the system.  For example, it means
-    it is best to have a switch connecting all the servers, so that
-    the assumption is valid.
-  * *Stop-the-world resynchronization*.  Upon server recovery, a
-    resynchronization is triggered.  During the process, there is no
-    response to filesystem requests.  This is not a problem if the
-    resynchronization is quick, i.e., the combined size of modified
-    files is not large.  This is a big problem if this is not the
-    case.  We are currently looking into ways to make the problem less
-    severe.
-  * *Userspace overheads*.  Because we use FUSE, the number of context
-    switches needed is doubled.  The server also runs in userspace.
-    These mean CPFS cannot compete against in-kernel filesystems like
-    Lustre in performance.  It is the price to pay for being easy to
-    write and install.  We tried to be as efficient as we can given
-    these limits.
-  * *High-level filesystem representation overheads*.  To create a
-    filesystem with easy-to-understand internal structure and to
-    reduce development costs, we reuse the filesystem semantics of the
-    filesystems of the metadata servers.  That means performance is
-    dependent on many factors like filesystem caching, which makes
-    performance less predictable.
-  * *No protection against eavesdropping, and limited protection
-    against attacks*.  Our main focus is a filesystem for use in
-    private networks.  To maintain efficiency, we give up the use of
-    strong cryptograph in the system.
-  * *No support of IPv6 or RDMA networks*.  (Infiniband networks must
-    use IPoIB to use CPFS, which incurs larger latency and overheads.)
-  * *Filesystem quota is not supported*.
-  * *Only client-local flock, provided by FUSE, is available*.  It is
-    quite unlikely that we can make it fast and robust enough to be
-    useful.
-  * *Not very mature*.  We have only a few important deployments so
-    far.  While they have run for multple years, and some of them runs
-    for many months without a single failure, we expect a few issues
-    still hiding somewhere.
-
-Given enough development time some of these issues can be fixed.
 
 ## Comments ##
 
