@@ -63,7 +63,7 @@ Being a simple filesystem, we have lots of weaknesses.
   * *No protection against eavesdropping, and limited protection
     against attacks*.  Our main focus is a filesystem for use in
     private networks.  To maintain efficiency, we give up the use of
-    strong cryptograph in the system.
+    strong cryptography in the system.
   * *No support of IPv6 or RDMA networks*.  (Infiniband networks must
     use IPoIB to use CPFS, which incurs larger latency and overheads.)
   * *Filesystem quota is not supported*.
@@ -71,7 +71,7 @@ Being a simple filesystem, we have lots of weaknesses.
     quite unlikely that we can make it fast and robust enough to be
     useful.
   * *Not very mature*.  We have only a few important deployments so
-    far.  While they have run for multple years, and some of them runs
+    far.  While they have run for multiple years, and some of them runs
     for many months without a single failure, we expect a few issues
     still hiding somewhere.
 

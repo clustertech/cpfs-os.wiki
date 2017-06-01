@@ -29,17 +29,16 @@ to be expanded arbitrarily.
 
 ### Built in fault tolerance ###
 
-CPFS uses multiple servers to provide redundancy, tolerating the loss
-of one MS and one DS per DS group.  If more than that failed, the
-system needs can be shutdown and restarted if that number of server
-can be recovered.  Failover is immediate upon server failure.  Upon
-server recovery, data resynchronizes with the other servers
-automatically.
+CPFS uses multiple servers to provide redundancy, tolerating the loss of
+one MS and one DS per DS group.  If more than that failed, the system
+can be shutdown and restarted if that number of server can be recovered.
+Failover is immediate upon server failure.  Upon server recovery, data
+resynchronizes with the other servers automatically.
 
 ### Space conserving ###
 
 Data are stored similar to RAID-5 disk arrays.  The amount of space
-for data redundancy is only 25%.  While GlusterFS has a comparible
+for data redundancy is only 25%.  While GlusterFS has a comparable
 mode of operation (called dispersed volumes), it is quite a bit slower
 than CPFS (our test shows CPFS has around twice the speed).
 
@@ -63,7 +62,7 @@ a good cache coherency model.
 ### Well tested ###
 
 Various workloads are used to test the system, both for running
-different benchmarks, filesystem test suites, and applications, and
+different benchmarks, filesystem test suites, and applications; and
 for repeated failures and resync of servers.  All unexpected errors
 found are treated seriously.  CPFS is also used to run one of our
 mission-critical operation in ClusterTech, giving us many chances to
@@ -77,9 +76,9 @@ metadata server or in the clients.  The former allows ACLs to work,
 while the latter makes the semantics of supplementary user groups more
 intuitive.
 
-### Prebuilt for many distributions ###
+### Pre-built for many distributions ###
 
-CPFS is prebuilt for CentOS, Fedora, Ubuntu, and Debian, allowing
+CPFS is pre-built for CentOS, Fedora, Ubuntu, and Debian, allowing
 deployment without manual building.  All of the resulting packages are
 tested to ensure that they can at least bring up a working cluster and
 have the filesystem mounted.
@@ -100,7 +99,7 @@ tweak the system.
 
 CPFS is easy to understand in another aspect: the internal files used
 to represent the filesystem is laid out in a way which is very
-assessible.  You will see files in the data directory representing
+accessible.  You will see files in the data directory representing
 dentries and inodes, and their attributes mirroring the attributes
 in the filesystem as visible by the clients.
 
